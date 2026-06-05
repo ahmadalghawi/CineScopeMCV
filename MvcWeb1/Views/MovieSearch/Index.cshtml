@@ -1,0 +1,80 @@
+@model IEnumerable<MvcWeb1.Services.TmdbResult>
+@{
+    ViewData["Title"] = "Import from TMDB";
+    Layout = "_AdminLayout";
+    var query = ViewBag.Query as string;
+    var isTrending = ViewBag.IsTrending as bool? ?? false;
+}
+
+<h1 class="text-2xl font-bold">Search External Movies</h1>
+<p class="text-sm text-neutral-500 dark:text-neutral-400">Search The Movie Database and import movies into your library.</p>
+
+@if (TempData["ImportSuccess"] != null)
+{
+    <div class="mt-4 rounded-lg bg-green-100 px-4 py-2 text-sm text-green-800 dark:bg-green-500/20 dark:text-green-200">@TempData["ImportSuccess"]</div>
+}
+@if (TempData["ImportError"] != null)
+{
+    <div class="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm text-red-800 dark:bg-red-500/20 dark:text-red-200">@TempData["ImportError"]</div>
+}
+@if (ViewBag.NotConfigured == true)
+{
+    <div class="mt-4 rounded-lg bg-amber-100 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">
+        <strong>TMDB API key not set.</strong> Open <code>appsettings.json</code> and set your key under <code>"Tmdb"</code>, then restart.
+    </div>
+}
+
+<form asp-action="Index" method="get" class="mt-6 flex gap-2">
+    <input type="text" name="q" value="@query" placeholder="e.g. Batman"
+           class="flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 dark:border-neutral-700 dark:bg-neutral-800" />
+    <button type="submit" class="rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-light">Search</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm text-red-800 dark:bg-red-500/20 dark:text-red-200">@ViewBag.Error</div>
+}
+
+@if (Model.Any())
+{
+    <h2 class="mb-3 mt-6 text-sm text-neutral-500">
+        @(isTrending ? "Trending this week" : $"Results for \"{query}\"") &mdash; @Model.Count() found
+    </h2>
+
+    <div class="space-y-3">
+        @foreach (var r in Model)
+        {
+            <div class="flex gap-4 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+                @if (!string.IsNullOrEmpty(r.PosterUrl))
+                {
+                    <img src="@r.PosterUrl" alt="@r.Title" class="h-[150px] w-[100px] shrink-0 object-cover" />
+                }
+                else
+                {
+                    <div class="grid h-[150px] w-[100px] shrink-0 place-items-center bg-neutral-200 text-sm text-neutral-500 dark:bg-neutral-800">N/A</div>
+                }
+                <div class="flex flex-1 flex-col py-3 pr-3">
+                    <h3 class="font-semibold">@r.Title</h3>
+                    <p class="text-sm text-neutral-500">
+                        Year: @(r.Year == 0 ? "—" : r.Year.ToString())
+                        &nbsp;|&nbsp; <span class="text-yellow-400">&#9733;</span> @r.Rating
+                        @if (!string.IsNullOrEmpty(r.Genres))
+                        {
+                            <text>&nbsp;|&nbsp; @r.Genres</text>
+                        }
+                    </p>
+                    <p class="mt-1 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400">@r.Overview</p>
+                    <form asp-action="Import" method="post" class="mt-2">
+                        <input type="hidden" name="tmdbId" value="@r.Id" />
+                        <input type="hidden" name="q" value="@query" />
+                        <button type="submit" class="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700">&#8681; Import Movie</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (ViewBag.NotConfigured != true && ViewBag.Error == null)
+{
+    <p class="mt-6 text-sm text-neutral-500">No results@(string.IsNullOrWhiteSpace(query) ? "" : $" for \"{query}\"").</p>
+}

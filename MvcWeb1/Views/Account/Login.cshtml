@@ -1,0 +1,69 @@
+@model MvcWeb1.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    const string field = "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-neutral-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100";
+}
+
+<div class="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-neutral-200 shadow-xl dark:border-neutral-800">
+    <div class="grid md:grid-cols-2">
+        <!-- Form panel -->
+        <div class="bg-white p-8 sm:p-10 dark:bg-neutral-900">
+            <h1 class="text-2xl font-bold">Welcome Back</h1>
+            <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Login to your CineScope account.</p>
+
+            <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="mt-6 space-y-4">
+                <div asp-validation-summary="ModelOnly" class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 empty:hidden dark:bg-red-950/40"></div>
+
+                <div>
+                    <label asp-for="Email" class="mb-1 block text-sm font-medium">Email</label>
+                    <input asp-for="Email" class="@field" autocomplete="username" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="mt-1 block text-sm text-red-600"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Password" class="mb-1 block text-sm font-medium">Password</label>
+                    <input asp-for="Password" class="@field" autocomplete="current-password" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="mt-1 block text-sm text-red-600"></span>
+                </div>
+
+                <label class="flex items-center gap-2 text-sm">
+                    <input asp-for="RememberMe" class="h-4 w-4 rounded border-neutral-300 text-brand focus:ring-brand" />
+                    <span>Remember me</span>
+                </label>
+
+                <button type="submit"
+                        class="w-full rounded-lg bg-brand py-2.5 font-semibold text-white transition hover:bg-brand-light">
+                    Login
+                </button>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-neutral-500 dark:text-neutral-400">
+                Don't have an account?
+                <a asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="font-semibold text-brand no-underline hover:underline">Register here</a>
+            </p>
+        </div>
+
+        <!-- Marketing panel -->
+        <div class="hidden flex-col justify-center bg-gradient-to-br from-brand to-brand-light p-10 text-white md:flex">
+            <h2 class="text-3xl font-extrabold leading-tight">Enjoy unlimited<br />movies &amp; TV shows</h2>
+            <ul class="mt-8 space-y-4 text-white/90">
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 grid h-7 w-7 place-items-center rounded-full bg-white/20 text-white">&#9654;</span>
+                    <span>Watch anywhere, anytime</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 grid h-7 w-7 place-items-center rounded-full bg-white/20 text-white">&#9733;</span>
+                    <span>Create your personal watchlist</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 grid h-7 w-7 place-items-center rounded-full bg-white/20 text-white">&#10003;</span>
+                    <span>Get personalized recommendations</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

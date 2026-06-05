@@ -1,0 +1,1 @@
+run in cmd : .\tailwindcss.exe -i Styles/app.tailwind.css -o wwwroot/css/tailwind.css --watch

@@ -1,0 +1,61 @@
+@model MvcWeb1.Models.Movie
+@{
+    ViewData["Title"] = "Add Movie";
+    Layout = "_AdminLayout";
+    const string field = "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 dark:border-neutral-700 dark:bg-neutral-800";
+}
+
+<h1 class="mb-6 text-2xl font-bold">Add Movie</h1>
+
+<div class="max-w-2xl rounded-xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
+    <form asp-action="Create" class="space-y-4">
+        <div asp-validation-summary="ModelOnly" class="text-sm text-red-600"></div>
+
+        <div>
+            <label asp-for="Title" class="mb-1 block text-sm font-medium"></label>
+            <input asp-for="Title" class="@field" />
+            <span asp-validation-for="Title" class="text-sm text-red-600"></span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+                <label asp-for="Genre" class="mb-1 block text-sm font-medium"></label>
+                <input asp-for="Genre" class="@field" />
+                <span asp-validation-for="Genre" class="text-sm text-red-600"></span>
+            </div>
+            <div>
+                <label asp-for="ReleaseYear" class="mb-1 block text-sm font-medium"></label>
+                <input asp-for="ReleaseYear" class="@field" />
+                <span asp-validation-for="ReleaseYear" class="text-sm text-red-600"></span>
+            </div>
+            <div>
+                <label asp-for="Rating" class="mb-1 block text-sm font-medium"></label>
+                <input asp-for="Rating" class="@field" />
+                <span asp-validation-for="Rating" class="text-sm text-red-600"></span>
+            </div>
+            <div>
+                <label asp-for="Duration" class="mb-1 block text-sm font-medium"></label>
+                <input asp-for="Duration" class="@field" />
+                <span asp-validation-for="Duration" class="text-sm text-red-600"></span>
+            </div>
+        </div>
+        <div>
+            <label asp-for="PosterUrl" class="mb-1 block text-sm font-medium"></label>
+            <input asp-for="PosterUrl" class="@field" />
+            <span asp-validation-for="PosterUrl" class="text-sm text-red-600"></span>
+        </div>
+        <div>
+            <label asp-for="Description" class="mb-1 block text-sm font-medium"></label>
+            <textarea asp-for="Description" rows="3" class="@field"></textarea>
+            <span asp-validation-for="Description" class="text-sm text-red-600"></span>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+            <button type="submit" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-light">Create</button>
+            <a asp-action="Index" class="rounded-lg border border-neutral-300 px-4 py-2 text-sm no-underline hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

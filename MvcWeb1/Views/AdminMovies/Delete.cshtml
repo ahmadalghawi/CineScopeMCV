@@ -1,0 +1,28 @@
+@model MvcWeb1.Models.Movie
+@{
+    ViewData["Title"] = "Delete Movie";
+    Layout = "_AdminLayout";
+}
+
+<h1 class="mb-6 text-2xl font-bold">Delete Movie</h1>
+
+<div class="max-w-xl rounded-xl border border-red-200 bg-white p-6 dark:border-red-900/50 dark:bg-neutral-900">
+    <p class="mb-4 font-medium text-red-600">Are you sure you want to delete this movie?</p>
+
+    <div class="flex items-center gap-4">
+        @if (!string.IsNullOrEmpty(Model.PosterUrl))
+        {
+            <img src="@Model.PosterUrl" alt="@Model.Title" class="h-24 w-16 rounded object-cover" />
+        }
+        <div>
+            <div class="text-lg font-bold">@Model.Title</div>
+            <div class="text-sm text-neutral-500">@Model.Genre &middot; @Model.ReleaseYear &middot; &#9733; @Model.Rating</div>
+        </div>
+    </div>
+
+    <form asp-action="Delete" class="mt-6 flex gap-2">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete</button>
+        <a asp-action="Index" class="rounded-lg border border-neutral-300 px-4 py-2 text-sm no-underline hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">Cancel</a>
+    </form>
+</div>

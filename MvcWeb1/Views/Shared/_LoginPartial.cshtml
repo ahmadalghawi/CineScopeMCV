@@ -1,0 +1,20 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <span class="hidden text-sm text-neutral-600 dark:text-neutral-300 sm:inline">Hello @User.Identity?.Name!</span>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="inline">
+        <button type="submit"
+                class="rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
+            Logout
+        </button>
+    </form>
+}
+else
+{
+    <a asp-controller="Account" asp-action="Register"
+       class="rounded px-3 py-1.5 text-sm font-medium text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800">Register</a>
+    <a asp-controller="Account" asp-action="Login"
+       class="rounded-md bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-light">Login</a>
+}

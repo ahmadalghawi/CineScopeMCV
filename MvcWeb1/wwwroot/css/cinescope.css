@@ -1,0 +1,183 @@
+/* ===== CineScope theme (Level 2 – Modern UI) ===== */
+
+:root {
+    --cs-accent: #2563eb;
+    --cs-star: #f5c518;
+}
+
+/* Brand wordmark in the navbar */
+.cs-brand {
+    font-weight: 800;
+    letter-spacing: .5px;
+    font-size: 1.35rem;
+}
+
+.cs-brand .cs-brand-cine { color: var(--bs-body-color); }
+.cs-brand .cs-brand-scope { color: var(--cs-accent); }
+
+/* ---------- Hero banner ---------- */
+.cs-hero {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    background-color: #111;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.cs-hero-content {
+    padding: 2.5rem;
+    max-width: 620px;
+}
+
+.cs-badge {
+    display: inline-block;
+    background: var(--cs-accent);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: .25rem .6rem;
+    border-radius: 999px;
+    margin-bottom: .75rem;
+}
+
+.cs-hero-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    margin-bottom: .5rem;
+}
+
+.cs-hero-meta {
+    opacity: .85;
+    margin-bottom: .75rem;
+}
+
+.cs-hero-desc {
+    opacity: .9;
+    max-width: 46ch;
+    margin-bottom: 1.25rem;
+}
+
+.cs-hero-actions .btn { margin-right: .5rem; }
+
+/* ---------- Section heading + filter pills ---------- */
+.cs-section-title {
+    font-weight: 700;
+}
+
+.cs-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.cs-pill {
+    text-decoration: none;
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    font-size: .875rem;
+    border: 1px solid var(--bs-border-color);
+    color: var(--bs-body-color);
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.cs-pill:hover {
+    border-color: var(--cs-accent);
+    color: var(--cs-accent);
+}
+
+.cs-pill.active {
+    background: var(--cs-accent);
+    border-color: var(--cs-accent);
+    color: #fff;
+}
+
+/* ---------- Movie cards ---------- */
+.cs-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.cs-card {
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.cs-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+    border-color: var(--cs-accent);
+}
+
+.cs-card-poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background: #1c1c1c;
+    overflow: hidden;
+}
+
+.cs-card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.cs-card:hover .cs-card-poster img {
+    transform: scale(1.06);
+}
+
+.cs-card-noposter {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    color: #aaa;
+    font-weight: 600;
+}
+
+.cs-card-rating {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    background: rgba(0, 0, 0, .75);
+    color: var(--cs-star);
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .15rem .5rem;
+    border-radius: 8px;
+}
+
+.cs-card-body {
+    padding: .75rem .9rem 1rem;
+}
+
+.cs-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 .15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cs-card-meta {
+    font-size: .825rem;
+    color: var(--bs-secondary-color);
+    margin: 0;
+}

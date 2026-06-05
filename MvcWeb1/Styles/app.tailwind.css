@@ -1,0 +1,17 @@
+/* Tailwind v4 input file (compiled by the standalone CLI into wwwroot/css/tailwind.css).
+   The app is now fully on Tailwind, so we use the standard full import including
+   Preflight (the reset). Bootstrap has been removed. */
+
+@import "tailwindcss";
+
+/* Where to look for class names (relative to this file). */
+@source "../Views/**/*.cshtml";
+
+/* CineScope brand palette -> enables bg-brand, text-brand, border-brand, etc. */
+@theme {
+    --color-brand: #6366f1;
+    --color-brand-light: #8b5cf6;
+}
+
+/* Class-based dark mode: `dark:` applies when <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
